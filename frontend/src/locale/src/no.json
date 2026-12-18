@@ -416,6 +416,15 @@
 	"error.required": {
 		"defaultMessage": "Dette er påkrevd"
 	},
+	"error.upstream.duplicate-server": {
+		"defaultMessage": "Hver server kan bare oppgis én gang"
+	},
+	"error.upstream.needs-primary": {
+		"defaultMessage": "Minst én server kan ikke være reserve"
+	},
+	"error.upstream.required": {
+		"defaultMessage": "Velg en upstream"
+	},
 	"expires.on": {
 		"defaultMessage": "Utløper: {date}"
 	},
@@ -599,6 +608,15 @@
 	"proxy-host.forward-host": {
 		"defaultMessage": "Forward Hostname / IP"
 	},
+	"proxy-host.forward-to": {
+		"defaultMessage": "Videresend til"
+	},
+	"proxy-host.forward-to.host": {
+		"defaultMessage": "Vert og port"
+	},
+	"proxy-host.forward-to.upstream": {
+		"defaultMessage": "Upstream (lastbalansering)"
+	},
 	"proxy-hosts": {
 		"defaultMessage": "Proxy-verter"
 	},
@@ -721,6 +739,81 @@
 	},
 	"update-available": {
 		"defaultMessage": "Oppdatering tilgjengelig: {latestVersion}"
+	},
+	"upstream": {
+		"defaultMessage": "Upstream"
+	},
+	"upstream.add-server": {
+		"defaultMessage": "Legg til upstream-server"
+	},
+	"upstream.backup": {
+		"defaultMessage": "Backup"
+	},
+	"upstream.backup.help": {
+		"defaultMessage": "Markerer serveren som en backup. Den vil kun motta forespørsler når alle primærservere er utilgjengelige. Kan ikke brukes med ip_hash."
+	},
+	"upstream.choose": {
+		"defaultMessage": "Velg en upstream"
+	},
+	"upstream.down": {
+		"defaultMessage": "Nede"
+	},
+	"upstream.down.help": {
+		"defaultMessage": "Markerer serveren som permanent utilgjengelig. Nyttig for å fjerne serveren på en kontrollert måte uten å endre konfigurasjonen."
+	},
+	"upstream.fail-timeout": {
+		"defaultMessage": "Fail Timeout"
+	},
+	"upstream.fail-timeout.help": {
+		"defaultMessage": "Tidsperioden der max_fails må forekomme for å markere serveren som utilgjengelig, og også hvor lenge nginx venter før den prøver serveren igjen (f.eks. 30s, 10s)."
+	},
+	"upstream.host": {
+		"defaultMessage": "Vert"
+	},
+	"upstream.max-fails": {
+		"defaultMessage": "Max Fails"
+	},
+	"upstream.max-fails.help": {
+		"defaultMessage": "Antall mislykkede forsøk innenfor fail_timeout-perioden som fører til at serveren markeres som utilgjengelig. Sett til 0 for å deaktivere helsesjekk."
+	},
+	"upstream.method": {
+		"defaultMessage": "Balanseringsmetode"
+	},
+	"upstream.method.help": {
+		"defaultMessage": "Round Robin: forespørsler distribueres sekvensielt (standard). Least Connections: sendes til serveren med færrest aktive tilkoblinger. IP Hash: samme klient-IP rutes alltid til samme server (sticky sessions)."
+	},
+	"upstream.method.ip-hash": {
+		"defaultMessage": "IP-hash (faste økter)"
+	},
+	"upstream.method.least-conn": {
+		"defaultMessage": "Færrest tilkoblinger"
+	},
+	"upstream.method.round-robin": {
+		"defaultMessage": "Round Robin"
+	},
+	"upstream.none-yet": {
+		"defaultMessage": "Det finnes ingen upstreams ennå. Legg til en under Verter → Upstreams først."
+	},
+	"upstream.port": {
+		"defaultMessage": "Port"
+	},
+	"upstream.server-count": {
+		"defaultMessage": "{count} {count, plural, one {server} other {servere}}"
+	},
+	"upstream.servers": {
+		"defaultMessage": "Servere"
+	},
+	"upstream.subtitle": {
+		"defaultMessage": "En gruppe servere som proxy-verter kan videresende til. Forespørsler fordeles på serverne med valgt metode."
+	},
+	"upstream.weight": {
+		"defaultMessage": "Weight"
+	},
+	"upstream.weight.help": {
+		"defaultMessage": "Relativ weight for round-robin-distribusjon. En server med weight=2 mottar dobbelt så mange forespørsler som en server med weight=1."
+	},
+	"upstreams": {
+		"defaultMessage": "Upstreams"
 	},
 	"user": {
 		"defaultMessage": "Bruker"

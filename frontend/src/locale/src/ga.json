@@ -341,6 +341,15 @@
 	"error.required": {
 		"defaultMessage": "Tá sé seo riachtanach"
 	},
+	"error.upstream.duplicate-server": {
+		"defaultMessage": "Ní féidir gach freastalaí a liostú ach uair amháin"
+	},
+	"error.upstream.needs-primary": {
+		"defaultMessage": "Ní mór freastalaí amháin ar a laghad gan a bheith ina chúltaca"
+	},
+	"error.upstream.required": {
+		"defaultMessage": "Roghnaigh upstream"
+	},
 	"expires.on": {
 		"defaultMessage": "Éagaíonn: {date}"
 	},
@@ -509,6 +518,15 @@
 	"proxy-host.forward-host": {
 		"defaultMessage": "Ainm Óstach / IP Ar Aghaidh"
 	},
+	"proxy-host.forward-to": {
+		"defaultMessage": "Seol ar aghaidh chuig"
+	},
+	"proxy-host.forward-to.host": {
+		"defaultMessage": "Óstach agus port"
+	},
+	"proxy-host.forward-to.upstream": {
+		"defaultMessage": "Upstream (cothromú ualaigh)"
+	},
 	"proxy-hosts": {
 		"defaultMessage": "Óstaigh Seachfhreastalaí"
 	},
@@ -631,6 +649,81 @@
 	},
 	"update-available": {
 		"defaultMessage": "Nuashonrú ar Fáil: {latestVersion}"
+	},
+	"upstream": {
+		"defaultMessage": "Upstream"
+	},
+	"upstream.add-server": {
+		"defaultMessage": "Cuir Freastalaí Upstream leis"
+	},
+	"upstream.backup": {
+		"defaultMessage": "Cúltaca"
+	},
+	"upstream.backup.help": {
+		"defaultMessage": "Marcálann sé an freastalaí mar backup. Ní bhfaighidh sé iarratais ach amháin nuair nach bhfuil na freastalaithe príomhúla ar fáil. Ní féidir é a úsáid le ip_hash."
+	},
+	"upstream.choose": {
+		"defaultMessage": "Roghnaigh upstream"
+	},
+	"upstream.down": {
+		"defaultMessage": "Síos"
+	},
+	"upstream.down.help": {
+		"defaultMessage": "Marcálann sé an freastalaí mar neamhinfhálta go buan. Úsáideach chun an freastalaí a bhaint go cúramach gan an chumraíocht a athrú."
+	},
+	"upstream.fail-timeout": {
+		"defaultMessage": "Teorainn Ama Teipe"
+	},
+	"upstream.fail-timeout.help": {
+		"defaultMessage": "An tréimhse ama inar gá go dtarlóidh max_fails chun an freastalaí a mharcáil mar neamhinfhálta, agus freisin cé chomh fada a fhanann nginx sula ndéanann sé iarracht arís ar an bhfreastalaí (m.sh. 30s, 10s)."
+	},
+	"upstream.host": {
+		"defaultMessage": "Óstach"
+	},
+	"upstream.max-fails": {
+		"defaultMessage": "Uasmhéid Teipeanna"
+	},
+	"upstream.max-fails.help": {
+		"defaultMessage": "Líon na n-iarracht teipthe laistigh den tréimhse fail_timeout a fhágann go marcáltar an freastalaí mar neamhinfhálta. Socraigh go 0 chun seiceáil sláinte a dhíchumasú."
+	},
+	"upstream.method": {
+		"defaultMessage": "Modh Cothromaithe"
+	},
+	"upstream.method.help": {
+		"defaultMessage": "Round Robin: iarratais dáilte go seicheamhach (réamhshocrú). Least Connections: seolta chuig an bhfreastalaí leis an líon is lú naisc ghníomhacha. IP Hash: seolann an IP cliaint céanna go dtí an freastalaí céanna i gcónaí (seisiúin ghreamaitheacha)."
+	},
+	"upstream.method.ip-hash": {
+		"defaultMessage": "Haisc IP (seisiúin greamaitheacha)"
+	},
+	"upstream.method.least-conn": {
+		"defaultMessage": "Na naisc is lú"
+	},
+	"upstream.method.round-robin": {
+		"defaultMessage": "Round Robin"
+	},
+	"upstream.none-yet": {
+		"defaultMessage": "Níl aon upstream ann fós. Cuir ceann leis faoi Óstaigh → Upstreamanna ar dtús."
+	},
+	"upstream.port": {
+		"defaultMessage": "Port"
+	},
+	"upstream.server-count": {
+		"defaultMessage": "{count} {count, plural, one {freastalaí} other {freastalaithe}}"
+	},
+	"upstream.servers": {
+		"defaultMessage": "Freastalaithe"
+	},
+	"upstream.subtitle": {
+		"defaultMessage": "Grúpa freastalaithe ar féidir le hóstaigh seachfhreastalaí seoladh ar aghaidh chucu. Roinntear iarratais ar na freastalaithe leis an modh roghnaithe."
+	},
+	"upstream.weight": {
+		"defaultMessage": "Meáchan"
+	},
+	"upstream.weight.help": {
+		"defaultMessage": "Meáchan coibhneasta do dháileadh round-robin. Faigheann freastalaí le weight=2 dhá oiread iarratas agus freastalaí le weight=1."
+	},
+	"upstreams": {
+		"defaultMessage": "Upstreamanna"
 	},
 	"user": {
 		"defaultMessage": "Úsáideoir"

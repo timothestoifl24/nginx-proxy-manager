@@ -416,6 +416,15 @@
 	"error.required": {
 		"defaultMessage": "Обязательное поле"
 	},
+	"error.upstream.duplicate-server": {
+		"defaultMessage": "Каждый сервер можно указать только один раз"
+	},
+	"error.upstream.needs-primary": {
+		"defaultMessage": "Хотя бы один сервер не должен быть резервным"
+	},
+	"error.upstream.required": {
+		"defaultMessage": "Выберите апстрим"
+	},
 	"expires.on": {
 		"defaultMessage": "Истекает: {date}"
 	},
@@ -599,6 +608,15 @@
 	"proxy-host.forward-host": {
 		"defaultMessage": "Целевой хост"
 	},
+	"proxy-host.forward-to": {
+		"defaultMessage": "Перенаправлять на"
+	},
+	"proxy-host.forward-to.host": {
+		"defaultMessage": "Хост и порт"
+	},
+	"proxy-host.forward-to.upstream": {
+		"defaultMessage": "Апстрим (балансировка нагрузки)"
+	},
 	"proxy-hosts": {
 		"defaultMessage": "Прокси-хосты"
 	},
@@ -721,6 +739,81 @@
 	},
 	"update-available": {
 		"defaultMessage": "Доступно обновление: {latestVersion}"
+	},
+	"upstream": {
+		"defaultMessage": "Апстрим"
+	},
+	"upstream.add-server": {
+		"defaultMessage": "Добавить upstream-сервер"
+	},
+	"upstream.backup": {
+		"defaultMessage": "Backup"
+	},
+	"upstream.backup.help": {
+		"defaultMessage": "Помечает сервер как backup. Он будет получать запросы только тогда, когда все основные серверы недоступны. Нельзя использовать совместно с ip_hash."
+	},
+	"upstream.choose": {
+		"defaultMessage": "Выберите апстрим"
+	},
+	"upstream.down": {
+		"defaultMessage": "Недоступен"
+	},
+	"upstream.down.help": {
+		"defaultMessage": "Навсегда помечает сервер как недоступный. Полезно для плавного удаления без изменения конфигурации."
+	},
+	"upstream.fail-timeout": {
+		"defaultMessage": "Fail Timeout"
+	},
+	"upstream.fail-timeout.help": {
+		"defaultMessage": "Период времени, в течение которого должно произойти max_fails событий для того, чтобы сервер был помечен как недоступный, а также время, которое nginx ожидает перед повторной попыткой обращения к серверу (например, 30s, 10s)."
+	},
+	"upstream.host": {
+		"defaultMessage": "Хост"
+	},
+	"upstream.max-fails": {
+		"defaultMessage": "Max Fails"
+	},
+	"upstream.max-fails.help": {
+		"defaultMessage": "Количество неудачных попыток в течение периода fail_timeout, при достижении которого сервер помечается как недоступный. Установите 0, чтобы отключить проверку работоспособности."
+	},
+	"upstream.method": {
+		"defaultMessage": "Метод балансировки"
+	},
+	"upstream.method.help": {
+		"defaultMessage": "Round Robin: запросы распределяются последовательно (по умолчанию). Least Connections: запросы отправляются на сервер с наименьшим числом активных соединений. IP Hash: один и тот же клиентский IP всегда маршрутизируется на один и тот же сервер (липкие сессии)."
+	},
+	"upstream.method.ip-hash": {
+		"defaultMessage": "IP-хеш (липкие сессии)"
+	},
+	"upstream.method.least-conn": {
+		"defaultMessage": "Наименьшее число соединений"
+	},
+	"upstream.method.round-robin": {
+		"defaultMessage": "Round Robin"
+	},
+	"upstream.none-yet": {
+		"defaultMessage": "Апстримов пока нет. Сначала добавьте один в разделе Хосты → Апстримы."
+	},
+	"upstream.port": {
+		"defaultMessage": "Порт"
+	},
+	"upstream.server-count": {
+		"defaultMessage": "{count} {count, plural, one {сервер} few {сервера} many {серверов} other {сервера}}"
+	},
+	"upstream.servers": {
+		"defaultMessage": "Серверы"
+	},
+	"upstream.subtitle": {
+		"defaultMessage": "Группа серверов, на которые могут перенаправлять прокси-хосты. Запросы распределяются между серверами выбранным методом."
+	},
+	"upstream.weight": {
+		"defaultMessage": "Weight"
+	},
+	"upstream.weight.help": {
+		"defaultMessage": "Относительный weight для распределения Round Robin. Сервер с weight=2 получает вдвое больше запросов, чем сервер с weight=1."
+	},
+	"upstreams": {
+		"defaultMessage": "Апстримы"
 	},
 	"user": {
 		"defaultMessage": "Пользователь"

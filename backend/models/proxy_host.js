@@ -7,6 +7,7 @@ import { castJsonIfNeed, convertBoolFieldsToInt, convertIntFieldsToBool } from "
 import AccessList from "./access_list.js";
 import Certificate from "./certificate.js";
 import now from "./now_helper.js";
+import Upstream from "./upstream.js";
 import User from "./user.js";
 
 Model.knex(db());
@@ -74,7 +75,7 @@ class ProxyHost extends Model {
 	}
 
 	static get defaultAllowGraph() {
-		return "[owner,access_list.[clients,items],certificate]";
+		return "[owner,access_list.[clients,items],certificate,upstream]";
 	}
 
 	static get defaultExpand() {
@@ -107,6 +108,17 @@ class ProxyHost extends Model {
 				},
 				modify: (qb) => {
 					qb.where("access_list.is_deleted", 0);
+				},
+			},
+			upstream: {
+				relation: Model.HasOneRelation,
+				modelClass: Upstream,
+				join: {
+					from: "proxy_host.upstream_id",
+					to: "upstream.id",
+				},
+				modify: (qb) => {
+					qb.where("upstream.is_deleted", 0);
 				},
 			},
 			certificate: {

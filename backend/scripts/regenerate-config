@@ -2,6 +2,7 @@
 
 import * as process from "node:process"; // Use the node: protocol for built-ins
 import internalNginx from "../internal/nginx.js";
+import internalUpstream from "../internal/upstream.js";
 import { global as logger } from "../logger.js";
 import deadHostModel from "../models/dead_host.js";
 import proxyHostModel from "../models/proxy_host.js";
@@ -66,6 +67,14 @@ const processItems = async (model, type, hostType) => {
 		}
 	}
 };
+
+// Upstreams first, proxy hosts forward to them
+if (!DRY_RUN) {
+	const count = await internalUpstream.buildAll();
+	logIt(`[Upstream] Regenerated ${count} configs`);
+} else {
+	logIt("[Upstream] Skipping generation of upstream configs");
+}
 
 await processItems(proxyHostModel, "Proxy Host", "proxy_host");
 await processItems(redirectionHostModel, "Redirection Host", "redirection_host");

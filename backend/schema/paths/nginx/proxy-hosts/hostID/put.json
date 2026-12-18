@@ -74,6 +74,9 @@
 						"access_list_id": {
 							"$ref": "../../../../components/proxy-host-object.json#/properties/access_list_id"
 						},
+						"upstream_id": {
+							"$ref": "../../../../components/proxy-host-object.json#/properties/upstream_id"
+						},
 						"advanced_config": {
 							"$ref": "../../../../components/proxy-host-object.json#/properties/advanced_config"
 						},

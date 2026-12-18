@@ -341,6 +341,15 @@
 	"error.required": {
 		"defaultMessage": "Ini wajib diisi"
 	},
+	"error.upstream.duplicate-server": {
+		"defaultMessage": "Setiap server hanya boleh dicantumkan sekali"
+	},
+	"error.upstream.needs-primary": {
+		"defaultMessage": "Setidaknya satu server tidak boleh menjadi cadangan"
+	},
+	"error.upstream.required": {
+		"defaultMessage": "Pilih upstream"
+	},
 	"expires.on": {
 		"defaultMessage": "Kedaluwarsa: {date}"
 	},
@@ -509,6 +518,15 @@
 	"proxy-host.forward-host": {
 		"defaultMessage": "Hostname / IP Terusan"
 	},
+	"proxy-host.forward-to": {
+		"defaultMessage": "Teruskan ke"
+	},
+	"proxy-host.forward-to.host": {
+		"defaultMessage": "Host dan port"
+	},
+	"proxy-host.forward-to.upstream": {
+		"defaultMessage": "Upstream (penyeimbangan beban)"
+	},
 	"proxy-hosts": {
 		"defaultMessage": "Host Proxy"
 	},
@@ -631,6 +649,81 @@
 	},
 	"update-available": {
 		"defaultMessage": "Pembaruan Tersedia: {latestVersion}"
+	},
+	"upstream": {
+		"defaultMessage": "Upstream"
+	},
+	"upstream.add-server": {
+		"defaultMessage": "Tambah Server Upstream"
+	},
+	"upstream.backup": {
+		"defaultMessage": "Backup"
+	},
+	"upstream.backup.help": {
+		"defaultMessage": "Menandai server sebagai backup. Server ini hanya akan menerima permintaan ketika semua server utama tidak tersedia. Tidak dapat digunakan dengan ip_hash."
+	},
+	"upstream.choose": {
+		"defaultMessage": "Pilih upstream"
+	},
+	"upstream.down": {
+		"defaultMessage": "Down"
+	},
+	"upstream.down.help": {
+		"defaultMessage": "Menandai server sebagai tidak tersedia secara permanen. Berguna untuk penghapusan bertahap tanpa mengubah konfigurasi."
+	},
+	"upstream.fail-timeout": {
+		"defaultMessage": "Fail Timeout"
+	},
+	"upstream.fail-timeout.help": {
+		"defaultMessage": "Periode waktu di mana max_fails harus terjadi untuk menandai server sebagai tidak tersedia, dan juga berapa lama nginx menunggu sebelum mencoba server kembali (misalnya 30s, 10s)."
+	},
+	"upstream.host": {
+		"defaultMessage": "Host"
+	},
+	"upstream.max-fails": {
+		"defaultMessage": "Max Fails"
+	},
+	"upstream.max-fails.help": {
+		"defaultMessage": "Jumlah percobaan gagal dalam periode fail_timeout yang menyebabkan server ditandai sebagai tidak tersedia. Atur ke 0 untuk menonaktifkan pemeriksaan kesehatan."
+	},
+	"upstream.method": {
+		"defaultMessage": "Metode Penyeimbangan"
+	},
+	"upstream.method.help": {
+		"defaultMessage": "Round Robin: permintaan didistribusikan secara berurutan (default). Least Connections: dikirim ke server dengan koneksi aktif paling sedikit. IP Hash: IP klien yang sama selalu diarahkan ke server yang sama (sticky sessions)."
+	},
+	"upstream.method.ip-hash": {
+		"defaultMessage": "IP Hash (sesi lengket)"
+	},
+	"upstream.method.least-conn": {
+		"defaultMessage": "Koneksi paling sedikit"
+	},
+	"upstream.method.round-robin": {
+		"defaultMessage": "Round Robin"
+	},
+	"upstream.none-yet": {
+		"defaultMessage": "Belum ada upstream. Tambahkan dulu di Host → Upstream."
+	},
+	"upstream.port": {
+		"defaultMessage": "Port"
+	},
+	"upstream.server-count": {
+		"defaultMessage": "{count} {count, plural, one {server} other {server}}"
+	},
+	"upstream.servers": {
+		"defaultMessage": "Server"
+	},
+	"upstream.subtitle": {
+		"defaultMessage": "Sekelompok server yang dapat dituju oleh host proxy. Permintaan dibagi ke server dengan metode yang dipilih."
+	},
+	"upstream.weight": {
+		"defaultMessage": "Weight"
+	},
+	"upstream.weight.help": {
+		"defaultMessage": "Bobot relatif untuk distribusi round-robin. Server dengan weight=2 menerima dua kali lebih banyak permintaan dibandingkan server dengan weight=1."
+	},
+	"upstreams": {
+		"defaultMessage": "Upstream"
 	},
 	"user": {
 		"defaultMessage": "Pengguna"

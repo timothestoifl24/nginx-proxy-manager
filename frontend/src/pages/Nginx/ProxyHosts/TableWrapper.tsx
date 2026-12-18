@@ -14,7 +14,7 @@ import Table from "./Table";
 export default function TableWrapper() {
 	const queryClient = useQueryClient();
 	const [search, setSearch] = useState("");
-	const { isFetching, isLoading, isError, error, data } = useProxyHosts(["owner", "access_list", "certificate"]);
+	const { isFetching, isLoading, isError, error, data } = useProxyHosts(["owner", "access_list", "certificate", "upstream"]);
 
 	if (isLoading) {
 		return <LoadingPage />;
@@ -42,7 +42,8 @@ export default function TableWrapper() {
 			(item) =>
 				item.domainNames.some((domain: string) => domain.toLowerCase().includes(search)) ||
 				item.forwardHost.toLowerCase().includes(search) ||
-				`${item.forwardPort}`.includes(search),
+				`${item.forwardPort}`.includes(search) ||
+				!!item.upstream?.name.toLowerCase().includes(search),
 		);
 	} else if (search !== "") {
 		// this can happen if someone deletes the last item while searching
@@ -112,7 +113,7 @@ export default function TableWrapper() {
 									{host?.domainNames?.length ? (
 										<div className="mt-2 fw-bold text-break">{host.domainNames.join(", ")}</div>
 									) : null}
-									{host?.forwardHost ? (
+									{host?.forwardHost && !host.upstreamId ? (
 										<div className="mt-1 text-muted small">
 											({host.forwardScheme}://{host.forwardHost}:{host.forwardPort})
 										</div>

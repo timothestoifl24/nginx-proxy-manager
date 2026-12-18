@@ -344,6 +344,15 @@
 	"error.required": {
 		"defaultMessage": "此项为必填项"
 	},
+	"error.upstream.duplicate-server": {
+		"defaultMessage": "每台服务器只能列出一次"
+	},
+	"error.upstream.needs-primary": {
+		"defaultMessage": "至少需要一台非备用服务器"
+	},
+	"error.upstream.required": {
+		"defaultMessage": "请选择上游"
+	},
 	"expires.on": {
 		"defaultMessage": "过期时间: {date}"
 	},
@@ -512,6 +521,15 @@
 	"proxy-host.forward-host": {
 		"defaultMessage": "转发主机名 / IP"
 	},
+	"proxy-host.forward-to": {
+		"defaultMessage": "转发到"
+	},
+	"proxy-host.forward-to.host": {
+		"defaultMessage": "主机和端口"
+	},
+	"proxy-host.forward-to.upstream": {
+		"defaultMessage": "上游（负载均衡）"
+	},
 	"proxy-hosts": {
 		"defaultMessage": "代理服务列表"
 	},
@@ -610,6 +628,81 @@
 	},
 	"test": {
 		"defaultMessage": "测试"
+	},
+	"upstream": {
+		"defaultMessage": "上游"
+	},
+	"upstream.add-server": {
+		"defaultMessage": "添加 upstream 服务器"
+	},
+	"upstream.backup": {
+		"defaultMessage": "Backup"
+	},
+	"upstream.backup.help": {
+		"defaultMessage": "将服务器标记为 backup。只有当所有主服务器不可用时，它才会接收请求。不能与 ip_hash 一起使用。"
+	},
+	"upstream.choose": {
+		"defaultMessage": "选择上游"
+	},
+	"upstream.down": {
+		"defaultMessage": "停用"
+	},
+	"upstream.down.help": {
+		"defaultMessage": "永久将服务器标记为不可用。适用于在不更改配置的情况下优雅地移除服务器。"
+	},
+	"upstream.fail-timeout": {
+		"defaultMessage": "fail_timeout"
+	},
+	"upstream.fail-timeout.help": {
+		"defaultMessage": "在此时间段内发生 max_fails 次失败将导致服务器被标记为不可用，同时也是 nginx 在重试该服务器之前的等待时间（例如 30s、10s）。"
+	},
+	"upstream.host": {
+		"defaultMessage": "主机"
+	},
+	"upstream.max-fails": {
+		"defaultMessage": "max_fails"
+	},
+	"upstream.max-fails.help": {
+		"defaultMessage": "在 fail_timeout 时间段内导致服务器被标记为不可用的失败尝试次数。设置为 0 可禁用健康检查。"
+	},
+	"upstream.method": {
+		"defaultMessage": "均衡方式"
+	},
+	"upstream.method.help": {
+		"defaultMessage": "Round Robin：请求依次分配（默认）。Least Connections：发送到活跃连接数最少的服务器。IP Hash：相同的客户端 IP 始终路由到同一服务器（会话保持）。"
+	},
+	"upstream.method.ip-hash": {
+		"defaultMessage": "IP 哈希（会话保持）"
+	},
+	"upstream.method.least-conn": {
+		"defaultMessage": "最少连接"
+	},
+	"upstream.method.round-robin": {
+		"defaultMessage": "轮询"
+	},
+	"upstream.none-yet": {
+		"defaultMessage": "还没有上游。请先在 主机 → 上游 中添加。"
+	},
+	"upstream.port": {
+		"defaultMessage": "端口"
+	},
+	"upstream.server-count": {
+		"defaultMessage": "{count} 台服务器"
+	},
+	"upstream.servers": {
+		"defaultMessage": "服务器"
+	},
+	"upstream.subtitle": {
+		"defaultMessage": "代理服务可以转发到的一组服务器。请求会按所选方式分配到各个服务器。"
+	},
+	"upstream.weight": {
+		"defaultMessage": "weight"
+	},
+	"upstream.weight.help": {
+		"defaultMessage": "轮询分配的相对 weight。weight=2 的服务器接收的请求数量是 weight=1 的服务器的两倍。"
+	},
+	"upstreams": {
+		"defaultMessage": "上游"
 	},
 	"user": {
 		"defaultMessage": "用户"

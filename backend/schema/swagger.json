@@ -45,6 +45,10 @@
 			"description": "Endpoints related to Proxy Hosts"
 		},
 		{
+			"name": "upstreams",
+			"description": "Endpoints related to Upstreams, groups of servers that proxy hosts can load balance over"
+		},
+		{
 			"name": "redirection-hosts",
 			"description": "Endpoints related to Redirection Hosts"
 		},
@@ -274,6 +278,25 @@
 		"/nginx/streams/{streamID}/disable": {
 			"post": {
 				"$ref": "./paths/nginx/streams/streamID/disable/post.json"
+			}
+		},
+		"/nginx/upstreams": {
+			"get": {
+				"$ref": "./paths/nginx/upstreams/get.json"
+			},
+			"post": {
+				"$ref": "./paths/nginx/upstreams/post.json"
+			}
+		},
+		"/nginx/upstreams/{upstreamID}": {
+			"get": {
+				"$ref": "./paths/nginx/upstreams/upstreamID/get.json"
+			},
+			"put": {
+				"$ref": "./paths/nginx/upstreams/upstreamID/put.json"
+			},
+			"delete": {
+				"$ref": "./paths/nginx/upstreams/upstreamID/delete.json"
 			}
 		},
 		"/reports/hosts": {

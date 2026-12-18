@@ -8,3 +8,5 @@ export * from "./LocationsFields";
 export * from "./NginxConfigField";
 export * from "./SSLCertificateField";
 export * from "./SSLOptionsFields";
+export * from "./UpstreamField";
+export * from "./UpstreamServersFields";

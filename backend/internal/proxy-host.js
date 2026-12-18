@@ -7,12 +7,38 @@ import internalAuditLog from "./audit-log.js";
 import internalCertificate from "./certificate.js";
 import internalHost from "./host.js";
 import internalNginx from "./nginx.js";
+import internalUpstream from "./upstream.js";
 
 const omissions = () => {
 	return ["is_deleted", "owner.is_deleted"];
 };
 
 const internalProxyHost = {
+	/**
+	 * A proxy host forwards either to an upstream or to its own forward host and port. Checks that
+	 * the one it will use after this change is there.
+	 *
+	 * @param   {Access}  access
+	 * @param   {Object}  data      the create or update payload
+	 * @param   {Object}  [row]     the current host, when updating
+	 * @returns {Promise}
+	 */
+	assertForwardTarget: async (access, data, row) => {
+		const upstreamId = data.upstream_id ?? row?.upstream_id ?? 0;
+		if (upstreamId > 0) {
+			// Only check an upstream that is newly chosen, a host keeps working with the one it has
+			if (upstreamId !== row?.upstream_id) {
+				await internalUpstream.assertUsable(access, upstreamId);
+			}
+			return;
+		}
+		const forwardHost = data.forward_host ?? row?.forward_host;
+		const forwardPort = data.forward_port ?? row?.forward_port;
+		if (!forwardHost || !forwardPort) {
+			throw new errs.ValidationError("A proxy host needs a forward host and port, or an upstream");
+		}
+	},
+
 	/**
 	 * @param   {Access}  access
 	 * @param   {Object}  data
@@ -46,7 +72,15 @@ const internalProxyHost = {
 					});
 				});
 			})
-			.then(() => {
+			.then(async () => {
+				await internalProxyHost.assertForwardTarget(access, thisData);
+
+				// A host forwarding to an upstream may leave out its own forward host and port
+				if (thisData.upstream_id > 0) {
+					thisData.forward_host = thisData.forward_host ?? "";
+					thisData.forward_port = thisData.forward_port ?? 0;
+				}
+
 				// At this point the domains should have been checked
 				thisData.owner_user_id = access.token.getUserId(1);
 
@@ -96,7 +130,7 @@ const internalProxyHost = {
 				// re-fetch with cert
 				return internalProxyHost.get(access, {
 					id: row.id,
-					expand: ["certificate", "owner", "access_list.[clients,items]"],
+					expand: ["certificate", "owner", "access_list.[clients,items]", "upstream"],
 				});
 			})
 			.then(async (row) => {
@@ -163,7 +197,7 @@ const internalProxyHost = {
 			.then(() => {
 				return internalProxyHost.get(access, { id: thisData.id });
 			})
-			.then((row) => {
+			.then(async (row) => {
 				if (row.id !== thisData.id) {
 					// Sanity check that something crazy hasn't happened
 					throw new errs.InternalValidationError(
@@ -171,8 +205,12 @@ const internalProxyHost = {
 					);
 				}
 
+<<<<<<< HEAD
 				// Before the certificate is created, so a refused request doesn't leave one behind
 				internalHost.assertAdvancedConfigAllowed(access, thisData, row);
+=======
+				await internalProxyHost.assertForwardTarget(access, thisData, row);
+>>>>>>> 8b79829b (Add Upstreams for load balancing proxy hosts)
 
 				if (createCertificate) {
 					return internalCertificate
@@ -221,6 +259,7 @@ const internalProxyHost = {
 							});
 					});
 			})
+<<<<<<< HEAD
 			.then(() => {
 				return internalProxyHost
 					.get(access, {
@@ -237,6 +276,23 @@ const internalProxyHost = {
 							row.meta = new_meta;
 							return _.omit(internalHost.cleanRowCertificateMeta(row), omissions());
 						});
+=======
+		.then(() => {
+			return internalProxyHost
+				.get(access, {
+					id: thisData.id,
+					expand: ["owner", "certificate", "access_list.[clients,items]", "upstream"],
+				})
+				.then(async (row) => {
+					if (!row.enabled) {
+						// No need to add nginx config if host is disabled
+						return row;
+					}
+					// Configure nginx
+					return internalNginx.configure(proxyHostModel, "proxy_host", row).then((new_meta) => {
+						row.meta = new_meta;
+						return _.omit(internalHost.cleanRowCertificateMeta(row), omissions());
+>>>>>>> 8b79829b (Add Upstreams for load balancing proxy hosts)
 					});
 			});
 	},
@@ -342,7 +398,7 @@ const internalProxyHost = {
 			.then(() => {
 				return internalProxyHost.get(access, {
 					id: data.id,
-					expand: ["certificate", "owner", "access_list.[clients,items]"],
+					expand: ["certificate", "owner", "access_list.[clients,items]", "upstream"],
 				});
 			})
 			.then(async (row) => {

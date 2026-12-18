@@ -431,6 +431,15 @@
 	"error.required": {
 		"defaultMessage": "Trường này là bắt buộc"
 	},
+	"error.upstream.duplicate-server": {
+		"defaultMessage": "Mỗi máy chủ chỉ được liệt kê một lần"
+	},
+	"error.upstream.needs-primary": {
+		"defaultMessage": "Ít nhất một máy chủ không được là máy chủ dự phòng"
+	},
+	"error.upstream.required": {
+		"defaultMessage": "Chọn một upstream"
+	},
 	"expires.on": {
 		"defaultMessage": "Hết hạn: {date}"
 	},
@@ -677,6 +686,15 @@
 	"proxy-host.forward-host": {
 		"defaultMessage": "Hostname / IP đích"
 	},
+	"proxy-host.forward-to": {
+		"defaultMessage": "Chuyển tiếp tới"
+	},
+	"proxy-host.forward-to.host": {
+		"defaultMessage": "Máy chủ và cổng"
+	},
+	"proxy-host.forward-to.upstream": {
+		"defaultMessage": "Upstream (cân bằng tải)"
+	},
 	"proxy-hosts": {
 		"defaultMessage": "Máy chủ proxy"
 	},
@@ -799,6 +817,81 @@
 	},
 	"update-available": {
 		"defaultMessage": "Đã có bản cập nhật: {latestVersion}"
+	},
+	"upstream": {
+		"defaultMessage": "Upstream"
+	},
+	"upstream.add-server": {
+		"defaultMessage": "Thêm Upstream Server"
+	},
+	"upstream.backup": {
+		"defaultMessage": "Dự phòng"
+	},
+	"upstream.backup.help": {
+		"defaultMessage": "Đánh dấu máy chủ là backup. Nó chỉ nhận yêu cầu khi tất cả các máy chủ chính không khả dụng. Không thể sử dụng với ip_hash."
+	},
+	"upstream.choose": {
+		"defaultMessage": "Chọn một upstream"
+	},
+	"upstream.down": {
+		"defaultMessage": "Ngừng hoạt động"
+	},
+	"upstream.down.help": {
+		"defaultMessage": "Đánh dấu vĩnh viễn máy chủ là không khả dụng. Hữu ích để loại bỏ máy chủ một cách an toàn mà không cần thay đổi cấu hình."
+	},
+	"upstream.fail-timeout": {
+		"defaultMessage": "Thời gian chờ lỗi"
+	},
+	"upstream.fail-timeout.help": {
+		"defaultMessage": "Khoảng thời gian mà max_fails phải xảy ra để đánh dấu máy chủ là không khả dụng, đồng thời là thời gian nginx chờ trước khi thử lại máy chủ (ví dụ: 30s, 10s)."
+	},
+	"upstream.host": {
+		"defaultMessage": "Máy chủ"
+	},
+	"upstream.max-fails": {
+		"defaultMessage": "Số lỗi tối đa"
+	},
+	"upstream.max-fails.help": {
+		"defaultMessage": "Số lần thử thất bại trong khoảng thời gian fail_timeout khiến máy chủ bị đánh dấu là không khả dụng. Đặt thành 0 để tắt kiểm tra sức khỏe."
+	},
+	"upstream.method": {
+		"defaultMessage": "Phương Thức Cân Bằng"
+	},
+	"upstream.method.help": {
+		"defaultMessage": "Round Robin: các yêu cầu được phân phối tuần tự (mặc định). Least Connections: gửi đến máy chủ có ít kết nối đang hoạt động nhất. IP Hash: cùng một địa chỉ IP của máy khách luôn được định tuyến đến cùng một máy chủ (sticky sessions)."
+	},
+	"upstream.method.ip-hash": {
+		"defaultMessage": "IP Hash (phiên cố định)"
+	},
+	"upstream.method.least-conn": {
+		"defaultMessage": "Ít kết nối nhất"
+	},
+	"upstream.method.round-robin": {
+		"defaultMessage": "Round Robin"
+	},
+	"upstream.none-yet": {
+		"defaultMessage": "Chưa có upstream nào. Hãy thêm một upstream trong Máy chủ → Upstream trước."
+	},
+	"upstream.port": {
+		"defaultMessage": "Cổng"
+	},
+	"upstream.server-count": {
+		"defaultMessage": "{count} máy chủ"
+	},
+	"upstream.servers": {
+		"defaultMessage": "Máy chủ"
+	},
+	"upstream.subtitle": {
+		"defaultMessage": "Một nhóm máy chủ mà máy chủ proxy có thể chuyển tiếp tới. Yêu cầu được chia cho các máy chủ theo phương thức đã chọn."
+	},
+	"upstream.weight": {
+		"defaultMessage": "Trọng số"
+	},
+	"upstream.weight.help": {
+		"defaultMessage": "Trọng số tương đối cho phân phối round-robin. Một máy chủ có weight=2 nhận gấp đôi số yêu cầu so với máy chủ có weight=1."
+	},
+	"upstreams": {
+		"defaultMessage": "Upstream"
 	},
 	"user": {
 		"defaultMessage": "Người dùng"

@@ -19,10 +19,19 @@
 					"additionalProperties": false,
 					"required": [
 						"domain_names",
-						"forward_scheme",
-						"forward_host",
-						"forward_port"
+						"forward_scheme"
 					],
+					"if": {
+						"required": ["upstream_id"],
+						"properties": {
+							"upstream_id": {
+								"minimum": 1
+							}
+						}
+					},
+					"else": {
+						"required": ["forward_host", "forward_port"]
+					},
 					"properties": {
 						"domain_names": {
 							"$ref": "../../../components/proxy-host-object.json#/properties/domain_names"
@@ -65,6 +74,9 @@
 						},
 						"access_list_id": {
 							"$ref": "../../../components/proxy-host-object.json#/properties/access_list_id"
+						},
+						"upstream_id": {
+							"$ref": "../../../components/proxy-host-object.json#/properties/upstream_id"
 						},
 						"advanced_config": {
 							"$ref": "../../../components/proxy-host-object.json#/properties/advanced_config"

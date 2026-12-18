@@ -159,10 +159,39 @@ export interface ProxyHost {
 	hstsEnabled: boolean;
 	hstsSubdomains: boolean;
 	trustForwardedProto: boolean;
+	upstreamId: number;
 	// Expansions:
 	owner?: User;
 	accessList?: AccessList;
 	certificate?: Certificate;
+	upstream?: Upstream;
+}
+
+export type UpstreamMethod = "round_robin" | "least_conn" | "ip_hash";
+
+export interface UpstreamServer {
+	host: string;
+	port: number;
+	weight: number;
+	maxFails: number;
+	failTimeout: string;
+	backup: boolean;
+	down: boolean;
+}
+
+export interface Upstream {
+	id?: number;
+	createdOn?: string;
+	modifiedOn?: string;
+	ownerUserId?: number;
+	name: string;
+	lbMethod: UpstreamMethod;
+	servers: UpstreamServer[];
+	meta?: Record<string, any>;
+	proxyHostCount?: number;
+	// Expansions:
+	owner?: User;
+	proxyHosts?: ProxyHost[];
 }
 
 export interface DeadHost {

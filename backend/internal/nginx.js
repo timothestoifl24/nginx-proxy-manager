@@ -4,11 +4,16 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import _ from "lodash";
 import errs from "../lib/error.js";
+<<<<<<< HEAD
 import { assertAccessListRenderable, assertHostRenderable, isTokenSafe, unsafeValueError } from "../lib/nginx-values.js";
+=======
+import { upstreamName } from "../lib/upstream.js";
+>>>>>>> 8b79829b (Add Upstreams for load balancing proxy hosts)
 import utils from "../lib/utils.js";
 import { debug, nginx as logger } from "../logger.js";
 import accessListModel from "../models/access_list.js";
 import certificateModel from "../models/certificate.js";
+import upstreamModel from "../models/upstream.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -242,6 +247,16 @@ const internalNginx = {
 	},
 
 	/**
+	 * Whether nginx has a resolver for names it looks up at run time. The file is written at
+	 * startup unless DISABLE_RESOLVER is set.
+	 *
+	 * @returns {Boolean}
+	 */
+	hasResolver: () => {
+		return fs.existsSync("/etc/nginx/conf.d/include/resolvers.conf");
+	},
+
+	/**
 	 * @param   {String}  host_type
 	 * @param   {Object}  host
 	 * @returns {Promise}
@@ -315,6 +330,12 @@ const internalNginx = {
 				locationsPromise = Promise.resolve();
 			}
 
+			// A proxy host forwarding to an upstream refers to it by the name of its upstream block
+			if (nice_host_type === "proxy_host") {
+				host.upstream_id = host.upstream_id > 0 && host.upstream ? host.upstream_id : 0;
+				host.upstream_name = host.upstream_id ? upstreamName(host.upstream_id) : "";
+			}
+
 			// Set the IPv6 setting for the host
 			host.ipv6 = internalNginx.ipv6Enabled();
 
@@ -361,6 +382,20 @@ const internalNginx = {
 				.andWhere("id", host.certificate_id)
 				.first();
 			host.certificate = certificate ? JSON.parse(JSON.stringify(certificate)) : null;
+		}
+
+		if (host_type === "proxy_host" && host.upstream_id > 0 && host.upstream?.id !== host.upstream_id) {
+			const upstream = await upstreamModel
+				.query()
+				.where("is_deleted", 0)
+				.andWhere("id", host.upstream_id)
+				.first();
+			host.upstream = upstream ? JSON.parse(JSON.stringify(upstream)) : null;
+			if (!host.upstream) {
+				logger.warn(
+					`Proxy Host #${host.id} references Upstream #${host.upstream_id} which does not exist, forwarding to its own host instead`,
+				);
+			}
 		}
 
 		if (host_type === "proxy_host" && host.access_list_id > 0) {

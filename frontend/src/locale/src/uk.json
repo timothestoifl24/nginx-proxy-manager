@@ -419,6 +419,15 @@
 	"error.required": {
 		"defaultMessage": "Обов'язкове поле"
 	},
+	"error.upstream.duplicate-server": {
+		"defaultMessage": "Кожен сервер можна вказати лише один раз"
+	},
+	"error.upstream.needs-primary": {
+		"defaultMessage": "Принаймні один сервер не має бути резервним"
+	},
+	"error.upstream.required": {
+		"defaultMessage": "Оберіть апстрим"
+	},
 	"expires.on": {
 		"defaultMessage": "Закінчується: {date}"
 	},
@@ -608,6 +617,15 @@
 	"proxy-host.forward-host": {
 		"defaultMessage": "Хост / IP перенаправлення"
 	},
+	"proxy-host.forward-to": {
+		"defaultMessage": "Перенаправляти на"
+	},
+	"proxy-host.forward-to.host": {
+		"defaultMessage": "Хост і порт"
+	},
+	"proxy-host.forward-to.upstream": {
+		"defaultMessage": "Апстрим (балансування навантаження)"
+	},
 	"proxy-hosts": {
 		"defaultMessage": "Проксі-хости"
 	},
@@ -730,6 +748,81 @@
 	},
 	"update-available": {
 		"defaultMessage": "Доступне оновлення: {latestVersion}"
+	},
+	"upstream": {
+		"defaultMessage": "Апстрим"
+	},
+	"upstream.add-server": {
+		"defaultMessage": "Додати upstream-сервер"
+	},
+	"upstream.backup": {
+		"defaultMessage": "Резервний"
+	},
+	"upstream.backup.help": {
+		"defaultMessage": "Позначає сервер як резервний. Він отримує запити лише тоді, коли всі основні сервери недоступні. Не можна використовувати разом з ip_hash."
+	},
+	"upstream.choose": {
+		"defaultMessage": "Оберіть апстрим"
+	},
+	"upstream.down": {
+		"defaultMessage": "Вимкнений"
+	},
+	"upstream.down.help": {
+		"defaultMessage": "Назавжди позначає сервер як недоступний. Корисно для плавного виведення сервера без зміни конфігурації."
+	},
+	"upstream.fail-timeout": {
+		"defaultMessage": "Тайм-аут збою"
+	},
+	"upstream.fail-timeout.help": {
+		"defaultMessage": "Проміжок часу, протягом якого мають статися max_fails, щоб сервер вважався недоступним, а також скільки nginx чекає перед повторною спробою (наприклад, 30s, 10s)."
+	},
+	"upstream.host": {
+		"defaultMessage": "Хост"
+	},
+	"upstream.max-fails": {
+		"defaultMessage": "Макс. збоїв"
+	},
+	"upstream.max-fails.help": {
+		"defaultMessage": "Кількість невдалих спроб протягом fail_timeout, після якої сервер позначається як недоступний. Встановіть 0, щоб вимкнути перевірку стану."
+	},
+	"upstream.method": {
+		"defaultMessage": "Метод балансування"
+	},
+	"upstream.method.help": {
+		"defaultMessage": "Round Robin: запити розподіляються по черзі (типово). Least Connections: запит іде на сервер з найменшою кількістю активних з’єднань. IP Hash: той самий IP клієнта завжди потрапляє на той самий сервер (липкі сесії)."
+	},
+	"upstream.method.ip-hash": {
+		"defaultMessage": "IP-хеш (липкі сесії)"
+	},
+	"upstream.method.least-conn": {
+		"defaultMessage": "Найменше з'єднань"
+	},
+	"upstream.method.round-robin": {
+		"defaultMessage": "Round Robin"
+	},
+	"upstream.none-yet": {
+		"defaultMessage": "Апстримів ще немає. Спершу додайте один у розділі Хости → Апстрими."
+	},
+	"upstream.port": {
+		"defaultMessage": "Порт"
+	},
+	"upstream.server-count": {
+		"defaultMessage": "{count} {count, plural, one {сервер} few {сервери} many {серверів} other {сервера}}"
+	},
+	"upstream.servers": {
+		"defaultMessage": "Сервери"
+	},
+	"upstream.subtitle": {
+		"defaultMessage": "Група серверів, на які можуть перенаправляти проксі-хости. Запити розподіляються між серверами обраним методом."
+	},
+	"upstream.weight": {
+		"defaultMessage": "Вага"
+	},
+	"upstream.weight.help": {
+		"defaultMessage": "Відносна вага для розподілу round-robin. Сервер з weight=2 отримує вдвічі більше запитів, ніж сервер з weight=1."
+	},
+	"upstreams": {
+		"defaultMessage": "Апстрими"
 	},
 	"user": {
 		"defaultMessage": "Користувач"

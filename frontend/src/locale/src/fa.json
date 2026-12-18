@@ -419,6 +419,15 @@
 	"error.required": {
 		"defaultMessage": "این فیلد الزامی است"
 	},
+	"error.upstream.duplicate-server": {
+		"defaultMessage": "هر سرور فقط یک بار می‌تواند فهرست شود"
+	},
+	"error.upstream.needs-primary": {
+		"defaultMessage": "دست‌کم یک سرور نباید پشتیبان باشد"
+	},
+	"error.upstream.required": {
+		"defaultMessage": "یک آپ‌استریم انتخاب کنید"
+	},
 	"expires.on": {
 		"defaultMessage": "انقضا: {date}"
 	},
@@ -608,6 +617,15 @@
 	"proxy-host.forward-host": {
 		"defaultMessage": "نام میزبان / IP مقصد"
 	},
+	"proxy-host.forward-to": {
+		"defaultMessage": "هدایت به"
+	},
+	"proxy-host.forward-to.host": {
+		"defaultMessage": "میزبان و پورت"
+	},
+	"proxy-host.forward-to.upstream": {
+		"defaultMessage": "آپ‌استریم (توزیع بار)"
+	},
 	"proxy-hosts": {
 		"defaultMessage": "میزبان‌های پراکسی"
 	},
@@ -730,6 +748,81 @@
 	},
 	"update-available": {
 		"defaultMessage": "به‌روزرسانی موجود است: {latestVersion}"
+	},
+	"upstream": {
+		"defaultMessage": "آپ‌استریم"
+	},
+	"upstream.add-server": {
+		"defaultMessage": "افزودن سرور بالادستی"
+	},
+	"upstream.backup": {
+		"defaultMessage": "پشتیبان"
+	},
+	"upstream.backup.help": {
+		"defaultMessage": "سرور را به‌عنوان پشتیبان علامت می‌زند. این سرور فقط زمانی درخواست دریافت می‌کند که همه سرورهای اصلی در دسترس نباشند. با ip_hash قابل استفاده نیست."
+	},
+	"upstream.choose": {
+		"defaultMessage": "یک آپ‌استریم انتخاب کنید"
+	},
+	"upstream.down": {
+		"defaultMessage": "غیرفعال"
+	},
+	"upstream.down.help": {
+		"defaultMessage": "سرور را به‌طور دائم غیرقابل‌دسترس علامت می‌زند. برای خارج‌کردن تدریجی سرور بدون تغییر پیکربندی مفید است."
+	},
+	"upstream.fail-timeout": {
+		"defaultMessage": "مهلت خطا"
+	},
+	"upstream.fail-timeout.help": {
+		"defaultMessage": "بازه‌ای که max_fails باید در آن رخ دهد تا سرور غیرقابل‌دسترس علامت بخورد، و همچنین مدتی که nginx پیش از تلاش دوباره برای سرور صبر می‌کند (مثلاً 30s، 10s)."
+	},
+	"upstream.host": {
+		"defaultMessage": "میزبان"
+	},
+	"upstream.max-fails": {
+		"defaultMessage": "حداکثر خطا"
+	},
+	"upstream.max-fails.help": {
+		"defaultMessage": "تعداد تلاش‌های ناموفق در بازه fail_timeout که باعث می‌شود سرور غیرقابل‌دسترس علامت بخورد. برای غیرفعال‌کردن بررسی سلامت، 0 قرار دهید."
+	},
+	"upstream.method": {
+		"defaultMessage": "روش توزیع بار"
+	},
+	"upstream.method.help": {
+		"defaultMessage": "Round Robin: درخواست‌ها به‌ترتیب توزیع می‌شوند (پیش‌فرض). Least Connections: به سروری با کمترین اتصال فعال فرستاده می‌شوند. IP Hash: یک IP مشتری همیشه به همان سرور می‌رود (نشست‌های چسبنده)."
+	},
+	"upstream.method.ip-hash": {
+		"defaultMessage": "هش IP (نشست‌های ماندگار)"
+	},
+	"upstream.method.least-conn": {
+		"defaultMessage": "کمترین اتصال"
+	},
+	"upstream.method.round-robin": {
+		"defaultMessage": "نوبتی (Round Robin)"
+	},
+	"upstream.none-yet": {
+		"defaultMessage": "هنوز آپ‌استریمی وجود ندارد. ابتدا یکی را در میزبان‌ها ← آپ‌استریم‌ها اضافه کنید."
+	},
+	"upstream.port": {
+		"defaultMessage": "پورت"
+	},
+	"upstream.server-count": {
+		"defaultMessage": "{count} {count, plural, one {سرور} other {سرور}}"
+	},
+	"upstream.servers": {
+		"defaultMessage": "سرورها"
+	},
+	"upstream.subtitle": {
+		"defaultMessage": "گروهی از سرورها که میزبان‌های پراکسی می‌توانند به آن هدایت کنند. درخواست‌ها با روش انتخاب‌شده بین سرورها پخش می‌شوند."
+	},
+	"upstream.weight": {
+		"defaultMessage": "وزن"
+	},
+	"upstream.weight.help": {
+		"defaultMessage": "وزن نسبی برای توزیع round-robin. سروری با weight=2 دو برابر سروری با weight=1 درخواست دریافت می‌کند."
+	},
+	"upstreams": {
+		"defaultMessage": "آپ‌استریم‌ها"
 	},
 	"user": {
 		"defaultMessage": "کاربر"

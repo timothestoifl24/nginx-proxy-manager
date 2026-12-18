@@ -1,4 +1,11 @@
-import { IconDotsVertical, IconEdit, IconFileText, IconPower, IconTrash } from "@tabler/icons-react";
+import {
+	IconArrowsSplit,
+	IconDotsVertical,
+	IconEdit,
+	IconFileText,
+	IconPower,
+	IconTrash,
+} from "@tabler/icons-react";
 import { createColumnHelper, type SortingState, useTable } from "@tanstack/react-table";
 import { useMemo, useState } from "react";
 import type { ProxyHost } from "src/api/backend";
@@ -15,6 +22,13 @@ import { type Features, features } from "src/components/Table/features";
 import { TableLayout } from "src/components/Table/TableLayout";
 import { intl, T } from "src/locale";
 import { MANAGE, PROXY_HOSTS } from "src/modules/Permissions";
+
+const destination = (host: ProxyHost) => {
+	if (host.upstreamId > 0) {
+		return `${host.forwardScheme}://${host.upstream?.name || `#${host.upstreamId}`}`;
+	}
+	return `${host.forwardScheme}://${host.forwardHost}:${host.forwardPort}`;
+};
 
 interface Props {
 	data: ProxyHost[];
@@ -67,13 +81,22 @@ export default function Table({
 				id: "forwardHost",
 				header: intl.formatMessage({ id: "column.destination" }),
 				sortFn: (a, b) => {
-					const aVal = `${a.original.forwardHost}:${a.original.forwardPort}`;
-					const bVal = `${b.original.forwardHost}:${b.original.forwardPort}`;
+					const aVal = destination(a.original);
+					const bVal = destination(b.original);
 					return aVal.localeCompare(bVal);
 				},
 				cell: (info: any) => {
 					const value = info.getValue();
-					return `${value.forwardScheme}://${value.forwardHost}:${value.forwardPort}`;
+					if (value.upstreamId > 0) {
+						return (
+							<>
+								{`${value.forwardScheme}://`}
+								<IconArrowsSplit size={14} className="me-1" />
+								{value.upstream?.name || `#${value.upstreamId}`}
+							</>
+						);
+					}
+					return destination(value);
 				},
 			}),
 			columnHelper.accessor((row: any) => row.certificate, {

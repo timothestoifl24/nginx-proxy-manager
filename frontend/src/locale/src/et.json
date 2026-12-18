@@ -431,6 +431,15 @@
 	"error.required": {
 		"defaultMessage": "See on kohustuslik"
 	},
+	"error.upstream.duplicate-server": {
+		"defaultMessage": "Iga serverit saab loetleda ainult üks kord"
+	},
+	"error.upstream.needs-primary": {
+		"defaultMessage": "Vähemalt üks server ei tohi olla varuserver"
+	},
+	"error.upstream.required": {
+		"defaultMessage": "Vali upstream-rühm"
+	},
 	"expires.on": {
 		"defaultMessage": "Aegub: {date}"
 	},
@@ -677,6 +686,15 @@
 	"proxy-host.forward-host": {
 		"defaultMessage": "Edastuse hostinimi / IP"
 	},
+	"proxy-host.forward-to": {
+		"defaultMessage": "Edasta"
+	},
+	"proxy-host.forward-to.host": {
+		"defaultMessage": "Host ja port"
+	},
+	"proxy-host.forward-to.upstream": {
+		"defaultMessage": "Upstream (koormuse jaotus)"
+	},
 	"proxy-hosts": {
 		"defaultMessage": "Puhverserverid"
 	},
@@ -799,6 +817,81 @@
 	},
 	"update-available": {
 		"defaultMessage": "Uuendus saadaval: {latestVersion}"
+	},
+	"upstream": {
+		"defaultMessage": "Upstream-rühm"
+	},
+	"upstream.add-server": {
+		"defaultMessage": "Lisa upstream server"
+	},
+	"upstream.backup": {
+		"defaultMessage": "Varuserver"
+	},
+	"upstream.backup.help": {
+		"defaultMessage": "Märgib serveri backup serveriks. See saab päringuid ainult siis, kui kõik primaarsed serverid on kättesaamatud. Ei saa kasutada koos ip_hash-iga."
+	},
+	"upstream.choose": {
+		"defaultMessage": "Vali upstream-rühm"
+	},
+	"upstream.down": {
+		"defaultMessage": "Maas"
+	},
+	"upstream.down.help": {
+		"defaultMessage": "Märgib serveri püsivalt kättesaamatuks. Kasulik serveri sujuvaks eemaldamiseks ilma konfiguratsiooni muutmata."
+	},
+	"upstream.fail-timeout": {
+		"defaultMessage": "Tõrke ajalõpp"
+	},
+	"upstream.fail-timeout.help": {
+		"defaultMessage": "Ajavahemik, mille jooksul peavad max_fails tõrked esinema, et märkida server kättesaamatuks, ning samuti aeg, mille nginx ootab enne serveri uuesti proovimist (nt 30s, 10s)."
+	},
+	"upstream.host": {
+		"defaultMessage": "Hostinimi"
+	},
+	"upstream.max-fails": {
+		"defaultMessage": "Max tõrkeid"
+	},
+	"upstream.max-fails.help": {
+		"defaultMessage": "Ebaõnnestunud katsete arv fail_timeout perioodi jooksul, mis põhjustab serveri kättesaamatuks märkimise. Seadke 0-le, et keelata tervise kontroll."
+	},
+	"upstream.method": {
+		"defaultMessage": "Tasakaalustamise meetod"
+	},
+	"upstream.method.help": {
+		"defaultMessage": "Round Robin: päringud jagatakse järjestikku (vaikimisi). Least Connections: päringud saadetakse serverile, millel on kõige vähem aktiivseid ühendusi. IP Hash: sama kliendi IP suunatakse alati samale serverile (sticky sessions)."
+	},
+	"upstream.method.ip-hash": {
+		"defaultMessage": "IP räsi (püsivad seansid)"
+	},
+	"upstream.method.least-conn": {
+		"defaultMessage": "Vähim ühendusi"
+	},
+	"upstream.method.round-robin": {
+		"defaultMessage": "Kordamööda (Round Robin)"
+	},
+	"upstream.none-yet": {
+		"defaultMessage": "Upstream-rühmi veel pole. Lisa esmalt üks jaotises Hostid → Upstream-rühmad."
+	},
+	"upstream.port": {
+		"defaultMessage": "Sihtport"
+	},
+	"upstream.server-count": {
+		"defaultMessage": "{count} {count, plural, one {server} other {serverit}}"
+	},
+	"upstream.servers": {
+		"defaultMessage": "Serverid"
+	},
+	"upstream.subtitle": {
+		"defaultMessage": "Serverite rühm, kuhu puhverserverid saavad edastada. Päringud jagatakse serverite vahel valitud meetodiga."
+	},
+	"upstream.weight": {
+		"defaultMessage": "Kaal"
+	},
+	"upstream.weight.help": {
+		"defaultMessage": "Suhteline weight round-robin jaotuse jaoks. Server, mille weight=2, saab kaks korda rohkem päringuid kui server, mille weight=1."
+	},
+	"upstreams": {
+		"defaultMessage": "Upstream-rühmad"
 	},
 	"user": {
 		"defaultMessage": "Kasutaja"

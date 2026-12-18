@@ -341,6 +341,15 @@
 	"error.required": {
 		"defaultMessage": "Campo obrigatório"
 	},
+	"error.upstream.duplicate-server": {
+		"defaultMessage": "Cada servidor só pode ser indicado uma vez"
+	},
+	"error.upstream.needs-primary": {
+		"defaultMessage": "Pelo menos um servidor não pode ser de reserva"
+	},
+	"error.upstream.required": {
+		"defaultMessage": "Escolha um upstream"
+	},
 	"expires.on": {
 		"defaultMessage": "Expira em: {date}"
 	},
@@ -509,6 +518,15 @@
 	"proxy-host.forward-host": {
 		"defaultMessage": "Hostname/IP de Encaminhamento"
 	},
+	"proxy-host.forward-to": {
+		"defaultMessage": "Encaminhar para"
+	},
+	"proxy-host.forward-to.host": {
+		"defaultMessage": "Host e porta"
+	},
+	"proxy-host.forward-to.upstream": {
+		"defaultMessage": "Upstream (balanceamento de carga)"
+	},
 	"proxy-hosts": {
 		"defaultMessage": "Proxy Hosts"
 	},
@@ -631,6 +649,81 @@
 	},
 	"update-available": {
 		"defaultMessage": "Atualização Disponível: {latestVersion}"
+	},
+	"upstream": {
+		"defaultMessage": "Upstream"
+	},
+	"upstream.add-server": {
+		"defaultMessage": "Adicionar Servidor upstream"
+	},
+	"upstream.backup": {
+		"defaultMessage": "Backup"
+	},
+	"upstream.backup.help": {
+		"defaultMessage": "Marca o servidor como backup. Só receberá pedidos quando todos os servidores primários estiverem indisponíveis. Não pode ser utilizado com ip_hash."
+	},
+	"upstream.choose": {
+		"defaultMessage": "Escolha um upstream"
+	},
+	"upstream.down": {
+		"defaultMessage": "Inativo"
+	},
+	"upstream.down.help": {
+		"defaultMessage": "Marca permanentemente o servidor como indisponível. Útil para remoção gradual sem alterar a configuração."
+	},
+	"upstream.fail-timeout": {
+		"defaultMessage": "Tempo Limite de Falha"
+	},
+	"upstream.fail-timeout.help": {
+		"defaultMessage": "O período de tempo durante o qual max_fails deve ocorrer para marcar o servidor como indisponível, e também quanto tempo o nginx aguarda antes de voltar a tentar o servidor (ex.: 30s, 10s)."
+	},
+	"upstream.host": {
+		"defaultMessage": "Host"
+	},
+	"upstream.max-fails": {
+		"defaultMessage": "Máximo de Falhas"
+	},
+	"upstream.max-fails.help": {
+		"defaultMessage": "Número de tentativas falhadas dentro do período fail_timeout que faz com que o servidor seja marcado como indisponível. Defina como 0 para desativar a verificação de disponibilidade."
+	},
+	"upstream.method": {
+		"defaultMessage": "Método de Balanceamento"
+	},
+	"upstream.method.help": {
+		"defaultMessage": "Round Robin: pedidos distribuídos sequencialmente (predefinição). Least Connections: enviado ao servidor com menos ligações ativas. IP Hash: o mesmo IP de cliente é sempre encaminhado para o mesmo servidor (sessões persistentes)."
+	},
+	"upstream.method.ip-hash": {
+		"defaultMessage": "Hash de IP (sessões persistentes)"
+	},
+	"upstream.method.least-conn": {
+		"defaultMessage": "Menos ligações"
+	},
+	"upstream.method.round-robin": {
+		"defaultMessage": "Round Robin"
+	},
+	"upstream.none-yet": {
+		"defaultMessage": "Ainda não existem upstreams. Adicione primeiro um em Hosts → Upstreams."
+	},
+	"upstream.port": {
+		"defaultMessage": "Porta"
+	},
+	"upstream.server-count": {
+		"defaultMessage": "{count} {count, plural, one {servidor} other {servidores}}"
+	},
+	"upstream.servers": {
+		"defaultMessage": "Servidores"
+	},
+	"upstream.subtitle": {
+		"defaultMessage": "Um grupo de servidores para onde os proxy hosts podem encaminhar. Os pedidos são distribuídos pelos servidores com o método escolhido."
+	},
+	"upstream.weight": {
+		"defaultMessage": "Weight"
+	},
+	"upstream.weight.help": {
+		"defaultMessage": "Peso relativo para distribuição Round Robin. Um servidor com weight=2 recebe o dobro de pedidos em relação a um servidor com weight=1."
+	},
+	"upstreams": {
+		"defaultMessage": "Upstreams"
 	},
 	"user": {
 		"defaultMessage": "Utilizador"

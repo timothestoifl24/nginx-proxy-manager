@@ -410,6 +410,15 @@
 	"error.required": {
 		"defaultMessage": "Toto pole je povinné"
 	},
+	"error.upstream.duplicate-server": {
+		"defaultMessage": "Každý server může být uveden jen jednou"
+	},
+	"error.upstream.needs-primary": {
+		"defaultMessage": "Alespoň jeden server nesmí být záložní"
+	},
+	"error.upstream.required": {
+		"defaultMessage": "Vyberte upstream"
+	},
 	"expires.on": {
 		"defaultMessage": "Platnost do: {date}"
 	},
@@ -593,6 +602,15 @@
 	"proxy-host.forward-host": {
 		"defaultMessage": "Cílový název hostitele / IP"
 	},
+	"proxy-host.forward-to": {
+		"defaultMessage": "Přeposlat na"
+	},
+	"proxy-host.forward-to.host": {
+		"defaultMessage": "Hostitel a port"
+	},
+	"proxy-host.forward-to.upstream": {
+		"defaultMessage": "Upstream (vyvažování zátěže)"
+	},
 	"proxy-hosts": {
 		"defaultMessage": "Proxy hostitelé"
 	},
@@ -715,6 +733,81 @@
 	},
 	"update-available": {
 		"defaultMessage": "Dostupná aktualizace: {latestVersion}"
+	},
+	"upstream": {
+		"defaultMessage": "Upstream"
+	},
+	"upstream.add-server": {
+		"defaultMessage": "Přidat upstream server"
+	},
+	"upstream.backup": {
+		"defaultMessage": "Backup"
+	},
+	"upstream.backup.help": {
+		"defaultMessage": "Označí server jako backup. Bude přijímat požadavky pouze tehdy, když jsou všechny primární servery nedostupné. Nelze použít s ip_hash."
+	},
+	"upstream.choose": {
+		"defaultMessage": "Vyberte upstream"
+	},
+	"upstream.down": {
+		"defaultMessage": "Nedostupný"
+	},
+	"upstream.down.help": {
+		"defaultMessage": "Trvale označí server jako nedostupný. Užitečné pro bezproblémové odebrání serveru bez změny konfigurace."
+	},
+	"upstream.fail-timeout": {
+		"defaultMessage": "Fail Timeout"
+	},
+	"upstream.fail-timeout.help": {
+		"defaultMessage": "Časové období, během kterého musí dojít k max_fails pokusům, aby byl server označen jako nedostupný, a také doba, po kterou nginx čeká před opětovným pokusem o připojení k serveru (např. 30s, 10s)."
+	},
+	"upstream.host": {
+		"defaultMessage": "Host"
+	},
+	"upstream.max-fails": {
+		"defaultMessage": "Max Fails"
+	},
+	"upstream.max-fails.help": {
+		"defaultMessage": "Počet neúspěšných pokusů v rámci období fail_timeout, po jejichž dosažení je server označen jako nedostupný. Nastavte na 0 pro vypnutí kontroly dostupnosti."
+	},
+	"upstream.method": {
+		"defaultMessage": "Metoda vyvažování"
+	},
+	"upstream.method.help": {
+		"defaultMessage": "Round Robin: požadavky jsou distribuovány postupně (výchozí). Least Connections: odesílá se na server s nejmenším počtem aktivních připojení. IP Hash: stejná IP adresa klienta vždy směřuje na stejný server (sticky sessions)."
+	},
+	"upstream.method.ip-hash": {
+		"defaultMessage": "IP hash (trvalé relace)"
+	},
+	"upstream.method.least-conn": {
+		"defaultMessage": "Nejméně spojení"
+	},
+	"upstream.method.round-robin": {
+		"defaultMessage": "Round Robin"
+	},
+	"upstream.none-yet": {
+		"defaultMessage": "Zatím nejsou žádné upstreamy. Nejprve jeden přidejte v části Hostitelé → Upstreamy."
+	},
+	"upstream.port": {
+		"defaultMessage": "Port"
+	},
+	"upstream.server-count": {
+		"defaultMessage": "{count} {count, plural, one {server} few {servery} other {serverů}}"
+	},
+	"upstream.servers": {
+		"defaultMessage": "Servery"
+	},
+	"upstream.subtitle": {
+		"defaultMessage": "Skupina serverů, na které mohou proxy hostitelé přeposílat. Požadavky se mezi servery rozdělují zvolenou metodou."
+	},
+	"upstream.weight": {
+		"defaultMessage": "Weight"
+	},
+	"upstream.weight.help": {
+		"defaultMessage": "Relativní weight pro distribuci round-robin. Server s weight=2 přijímá dvakrát více požadavků než server s weight=1."
+	},
+	"upstreams": {
+		"defaultMessage": "Upstreamy"
 	},
 	"user": {
 		"defaultMessage": "uživatele"

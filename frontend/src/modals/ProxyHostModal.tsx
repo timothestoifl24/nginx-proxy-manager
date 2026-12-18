@@ -15,6 +15,7 @@ import {
 	NginxConfigField,
 	SSLCertificateField,
 	SSLOptionsFields,
+	UpstreamField,
 } from "src/components";
 import { FormModal } from "src/components/Form";
 import { useProxyHost, useSetProxyHost, useUser } from "src/hooks";
@@ -44,7 +45,7 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 		setIsSubmitting(true);
 		setErrorMsg(null);
 
-		const { ...payload } = {
+		const { forwardMode, ...payload } = {
 			id: id === "new" ? undefined : id,
 			...values,
 		};
@@ -57,6 +58,14 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 			// hidden), so each one is still the admin-written value and moves with its location
 			// when the path is renamed; the backend matches them by value. Looking them up by
 			// path here would silently drop the config from a renamed location.
+		}
+
+		// A host forwards either to its own host and port, or to an upstream
+		if (forwardMode === "upstream") {
+			if (!payload.forwardHost) delete payload.forwardHost;
+			if (!payload.forwardPort) delete payload.forwardPort;
+		} else {
+			payload.upstreamId = 0;
 		}
 
 		setProxyHost(payload, {
@@ -96,6 +105,8 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 							forwardScheme: data?.forwardScheme || "http",
 							forwardHost: data?.forwardHost || "",
 							forwardPort: data?.forwardPort || undefined,
+							forwardMode: data?.upstreamId ? "upstream" : "host",
+							upstreamId: data?.upstreamId || 0,
 							accessListId: data?.accessListId || 0,
 							cachingEnabled: data?.cachingEnabled || false,
 							blockExploits: data?.blockExploits || false,
@@ -116,7 +127,11 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 					}
 					onSubmit={onSubmit}
 				>
+<<<<<<< HEAD
 					{({ onHide }) => (
+=======
+					{({ values }: any) => (
+>>>>>>> 8b79829b (Add Upstreams for load balancing proxy hosts)
 						<Form>
 							<Modal.Header closeButton>
 								<Modal.Title>
@@ -186,6 +201,35 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 										<div className="tab-content">
 											<div className="tab-pane active show" id="tab-details" role="tabpanel">
 												<DomainNamesField isWildcardPermitted dnsProviderWildcardSupported />
+												<Field name="forwardMode">
+													{({ field, form }: any) => (
+														<div className="mb-3">
+															<div className="form-label">
+																<T id="proxy-host.forward-to" />
+															</div>
+															<div className="btn-group w-100" role="group">
+																{["host", "upstream"].map((mode) => (
+																	<label
+																		key={mode}
+																		className={cn("btn", {
+																			"btn-lime active": field.value === mode,
+																		})}
+																	>
+																		<input
+																			type="radio"
+																			className="btn-check"
+																			name={field.name}
+																			value={mode}
+																			checked={field.value === mode}
+																			onChange={() => form.setFieldValue(field.name, mode)}
+																		/>
+																		<T id={`proxy-host.forward-to.${mode}`} />
+																	</label>
+																))}
+															</div>
+														</div>
+													)}
+												</Field>
 												<div className="row">
 													<div className="col-sm-3 col-md-3">
 														<Field name="forwardScheme">
@@ -218,6 +262,7 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 															)}
 														</Field>
 													</div>
+<<<<<<< HEAD
 													<div className="col-sm-5 col-md-5">
 														<Field name="forwardHost" validate={validateString(1, 255)}>
 															{({ field, form }: any) => (
@@ -274,12 +319,72 @@ const ProxyHostModal = EasyModal.create(({ id, visible, remove }: Props) => {
 																			form.touched.forwardPort
 																				? form.errors.forwardPort
 																				: null}
+=======
+													{values.forwardMode === "upstream" ? (
+														<div className="col-md-9">
+															<UpstreamField />
+														</div>
+													) : (
+														<>
+															<div className="col-md-6">
+																<Field name="forwardHost" validate={validateString(1, 255)}>
+																	{({ field, form }: any) => (
+																		<div className="mb-3">
+																			<label className="form-label" htmlFor="forwardHost">
+																				<T id="proxy-host.forward-host" />
+																			</label>
+																			<input
+																				id="forwardHost"
+																				type="text"
+																				className={`form-control ${form.errors.forwardHost && form.touched.forwardHost ? "is-invalid" : ""}`}
+																				required
+																				placeholder="example.com"
+																				{...field}
+																			/>
+																			{form.errors.forwardHost ? (
+																				<div className="invalid-feedback">
+																					{form.errors.forwardHost &&
+																					form.touched.forwardHost
+																						? form.errors.forwardHost
+																						: null}
+																				</div>
+																			) : null}
 																		</div>
-																	) : null}
-																</div>
-															)}
-														</Field>
-													</div>
+																	)}
+																</Field>
+															</div>
+															<div className="col-md-3">
+																<Field name="forwardPort" validate={validateNumber(1, 65535)}>
+																	{({ field, form }: any) => (
+																		<div className="mb-3">
+																			<label className="form-label" htmlFor="forwardPort">
+																				<T id="host.forward-port" />
+																			</label>
+																			<input
+																				id="forwardPort"
+																				type="number"
+																				min={1}
+																				max={65535}
+																				className={`form-control ${form.errors.forwardPort && form.touched.forwardPort ? "is-invalid" : ""}`}
+																				required
+																				placeholder="eg: 8081"
+																				{...field}
+																			/>
+																			{form.errors.forwardPort ? (
+																				<div className="invalid-feedback">
+																					{form.errors.forwardPort &&
+																					form.touched.forwardPort
+																						? form.errors.forwardPort
+																						: null}
+																				</div>
+																			) : null}
+>>>>>>> 8b79829b (Add Upstreams for load balancing proxy hosts)
+																		</div>
+																	)}
+																</Field>
+															</div>
+														</>
+													)}
 												</div>
 												<AccessField />
 												<div className="my-3">
